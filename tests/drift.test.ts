@@ -37,6 +37,7 @@ const SCRIPT = [
   'tools/arranger/long-division.mjs',
   'tools/arranger/margin-notes.mjs',
   'tools/arranger/reading-room.mjs',
+  'tools/arranger/night-window.mjs',
 ];
 
 describe('the song generators', () => {

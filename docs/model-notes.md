@@ -33,12 +33,49 @@ than guessing.
 | Lantern Ward | Orchestral | Tencent HY 4 (with Claude) | — | — | — |
 | Shortwave | Lo-fi | GLM (with Claude) | — | — | — |
 | Third Rail | Lo-fi | DeepSeek | — | — | — |
+| Night Window | Ambient | Ergo 1.0 | — | — | — |
 | Reading Room | Ambient | Qwen 4-Max | $1.425 / $4.275 | $0.92 | Velocities lifted about 7 dB: the whole piece played 6-10 dB under the other Ambient songs |
 
 Claude's own originals (Night Shift, Save Point, Underpass, Ivory and Ash, Last
 Stop) aren't listed, and neither is Midnight Arcade (Claude's first, reworked by MiMo v2.6 Pro).
 
 ## Entries
+
+### Night Window — Ergo 1.0 (2026-12-03)
+
+- **Brief:** quiet, beatless-feeling chamber ambient for studying, rain on a window and a room
+  at night, in the spirit of Music for Airports and Olafur Arnalds' piano with strings: 72 BPM
+  in 3/4 in C# minor, 144 bars, exactly 6:00, no drum kit. The lineup was fixed: dark pad,
+  pizzicato on beats 1 and 3, sparse grand piano, an oboe answering only in the last third, and
+  a bowed-feeling string bass; no music box, glass pad, Rhodes, choir or shimmer guitar. Harmony
+  C#m9 | Amaj9 | Eadd9 | Bsus2, four bars each, with one eight-bar borrowed Dmaj9 turn at 73,
+  changing voicings rather than running the loop on autopilot. Exact 8/16-bar form, a seamless
+  loop, microtiming of +2 to -4 ticks on pizzicato and piano, and every part measured above
+  about -30 dB.
+- **How it was built:** its own script, `tools/arranger/night-window.mjs`, started from
+  `tools/arranger/lib.mjs` and added to `tests/drift.test.ts`, as the default in
+  docs/composing.md prescribes. The plan (lineup, harmony, voicings, form, mix) is in the
+  script and the song's first comment.
+- **Followed well:** 144 bars at 72 BPM in 3/4 is exactly 6:00; 0 clashes and 0 off-chord;
+  twelve piano phrases with at least six bars between starts; the oboe enters at 98 and answers
+  each of the last three piano phrases one bar later, 3-5 LU under the piano while it plays
+  (and never on a piano pitch); the bass is one tied note per chord and stays under the
+  pizzicato; the last four bars are the opening C#m9 without its fifth, faded into bar 1's
+  fade-in. The siblings report shows the new 3/4 chamber lineup.
+- **Missed at first:** the first draft put the opening piano phrase's C#-minor notes over
+  Eadd9, and its C#m9 voicings put D# in the pad under E in the pizzicato; the Amaj9 major
+  seventh also rubbed against A in the upper parts. The phrase was rewritten for Eadd9, and
+  the pad now leaves E/D# (or A/G#) out of the voicing that the upper parts need. Two phrase
+  pairs were only four bars apart, so they were re-spaced to at least six. The first mix was
+  far too quiet (pad -32 LU, pizzicato -46 LU, piano -35 LU): the pad went to vol 1 with
+  near-top velocities, the piano was lifted 40 velocity points, and the quiet pizzicato patch
+  needed `vol.ambient=2.6` to sit at about -30 LU without making its written velocities loud.
+- **Fixed after:** none yet; the checks pass and the piece is waiting for a listen. The
+  continuous bass reads 3-4 dB over the sparse piano on the balance check's plain-RMS rule in
+  several sections between 57 and 104, so its 49-120 range is explained in the song with a
+  `# balance-ok`; its playing loudness is below the pizzicato, as the brief asks.
+- **Credit:** `PI_MODEL` in the run environment read `amazon/ergo-1.0`; it is written as
+  Ergo 1.0 (family Ergo, version 1.0), so the app shows `Ergo & SZ`.
 
 ### Reading Room — Qwen 4-Max (2026-11-26)
 
