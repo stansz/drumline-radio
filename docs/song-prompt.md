@@ -61,6 +61,9 @@ Rules:
   tools/arranger/lib.mjs: a plumbing helper your script needs that another script already has
   moves there, never a musical choice. If you add a test for this song, it must check only this
   song's own notes, form, and header.
+- Set starting volumes from docs/patch-levels.md (each bank patch's loudness at vol 1, the same
+  in every style), and use npm run compose:check -- <song> (add --quick to skip the balance
+  render, --watch to rerun on save) while iterating.
 - Run npm test and npm run check:songs; both must pass. Aim for 0 clashes; explain any that
   remain as deliberate (a passing note, a suspension, a jazz voicing). Check the balance with
   npm run balance -- <song> (one command, the whole song, no server to manage) and fix every

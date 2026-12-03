@@ -351,6 +351,12 @@ mean velocity and spread, and how many bars are unique (a low number means a loo
 adds the interval mix — repeats, steps, leaps — and how often the line rests. An 8-bar energy map
 shows where the song opens up and where it thins out. The flags at the end are heuristics (busy,
 flat velocity, never rests, high register), not failures; they point at something to listen for.
+Flat velocity means a velocity sd under 2, one level throughout: pads, basses and counters in
+mixes accepted by ear sit at sd 2-5, so gentle variation is not flagged. The lead is split into
+phrases wherever it rests a whole bar, and the report flags it when 60% or more of its phrases
+(at least four) share one rhythm, or half share one contour (the same intervals in order): a
+lead that sounds like one phrase on repeat even when every other check passes. A repeated hook
+in a pop song is often meant; in a sparse ambient lead it usually is not.
 
 ## Reference MIDI
 
@@ -379,6 +385,21 @@ rewritten another way is not. A one-line setting that only calls a `lib.mjs` fun
 musical choices go in its `ALIKE` list with the reason. Like the clash count, it is a report: it
 always exits 0. Fix what it lists by importing from `lib.mjs` or moving the plumbing there, then
 check that every song still regenerates byte-identical (`npm test` runs the drift test).
+
+## Compose check
+
+```bash
+npm run compose:check -- night-window
+npm run compose:check -- night-window --quick --watch
+npm run compose:check -- tmp/draft.song
+```
+
+`tools/check/compose.mjs` runs every per-song check in one command for a quick loop while
+composing. When `arranger/<song>.mjs` exists it first rebuilds the song with it, into the song's
+own folder (so `tmp/draft.song` is rebuilt in `tmp/`), then runs the song check, the song report
+and the balance check narrowed to that song. `--quick` skips the balance render; `--watch` runs
+the checks again each time the script is saved (or, for a hand-written song, the song itself). It
+exits nonzero when a step fails.
 
 ## Browser checks
 
@@ -445,9 +466,10 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
   lead's range is masked much sooner), or too loud more than `OVER` LU over it (4). Both were
   tuned with `BALANCE_GAPS=1` over the nine reference songs whose mixes were accepted after
   balancing (starlight-drive, sunliner, velvet-freeway, signal-fire, dusk-over-dunmere,
-  the-black-coach, the-gilded-hour, night-shift, save-point). It still flags a bass more than 3 dB
-  louder than the lead and a bass low end more than 1 dB louder than the kick's, then stops the
-  server and browser.
+  the-black-coach, the-gilded-hour, night-shift, save-point). It also flags a bass more than 3 LU
+  louder than the lead while both play (playing loudness, so a held bass under a sparse lead is
+  not judged against the lead's silences) and a bass low end more than 1 dB louder than the
+  kick's, then stops the server and browser.
   A supporting part is checked in every section where it has notes, even when it is too quiet to
   count as playing.
   A deliberate exception belongs in the song: `# balance-ok @<from>-<to> <track>: <reason>` (or
@@ -482,6 +504,12 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
   a patch can match by RMS and still be masked if more of its energy sits under 300 Hz than the one
   it replaces, so compare that too. Like timbre, it needs `npm run dev`:
   `node tools/browser/levels.mjs woodwind:67,oboe:67` (bank ids, each with a MIDI note).
+- **patch-levels:** renders every bank patch through the balance check and prints a table of each
+  one's playing loudness at `vol=1`, playing its family's audition phrase from the instrument page.
+  The balance check measures a track before the style's effects, so one measurement (in Studio, or
+  the style named) holds in every style. `--write` saves the table to `docs/patch-levels.md`, which
+  composers read to set starting volumes; run it again when a patch's gain or the audition phrases
+  change. It renders the 75 patches in four songs through the balance check, a few minutes in all.
 - **timbre:** renders one note per patch offline and counts its strong harmonics, to catch a lead
   that will sound like a flute (one to three harmonics is a near-sine). It needs `npm run dev`
   instead of the preview server, because it imports the audio code from `src/`:

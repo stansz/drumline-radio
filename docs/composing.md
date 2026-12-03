@@ -153,6 +153,19 @@ depends on it.
 
 ## Before committing
 
+While composing, `npm run compose:check -- <song>` runs the song's checks in one go: it rebuilds
+the song from `tools/arranger/<song>.mjs` when there is one (into the song's own folder, so a
+draft in `tmp/` stays there), then runs the song checker, the song report and the balance check
+on that song alone. `--quick` skips the balance render, the slow step, and `--watch` runs again
+each time the script (or a hand-written song) is saved. The steps below are still the list to
+pass before committing.
+
+To pick starting volumes, look up the patches in [patch-levels.md](patch-levels.md): every bank
+patch's playing loudness at `vol=1`, the same in every style. Patches span about 30 LU there
+(the pizzicato reads 11 LU under the grand piano, the dark pad 5 LU under it), so set a quiet
+patch's `vol` (or its velocities) from the table before the first balance render instead of
+finding out from it.
+
 1. `npm test` passes. Never change notes just to make a test pass. For a song built by a script,
    that includes `tests/drift.test.ts`, which fails when the `.song` file doesn't match its script.
 2. `CHECK_DETAIL=1 npm run check:songs` lists every half-step clash between a pitched part (leads,
@@ -176,8 +189,10 @@ depends on it.
    18, chords 19, arp 25), and more than 4 LU over it is too loud. The limits differ because the
    ear does: a bright arp or stab sits in its own range and cuts through far under the lead, while a
    counter-line shares the lead's range and is masked much sooner (First Flight's pizzicato, 15-19
-   LU under its brass, was heard as too quiet). It also flags a bass more than 3 dB louder
-   than the lead and a bass whose low end is more than 1 dB louder than the kick's, and it suggests
+   LU under its brass, was heard as too quiet). It also flags a bass more than 3 LU louder
+   than the lead while both play (by playing loudness too, so a held bass is not judged against
+   the silence between a sparse lead's notes) and a bass whose low end is more than 1 dB louder
+   than the kick's, and it suggests
    a `vol=` for each flagged track; set it and run again. Fix every flag, or explain a deliberate
    one in the song itself with `# balance-ok @<from>-<to> <track>: <reason>` (`@<bar>` for one bar,
    no `@` for the whole song): that flag is then printed under `Explained (balance-ok):` with its

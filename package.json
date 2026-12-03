@@ -16,8 +16,10 @@
     "build": "npm run typecheck && vite build",
     "check:songs": "vitest run --config tools/check/vitest.config.mjs",
     "check:generators": "node tools/check/generators.mjs",
+    "compose:check": "node tools/check/compose.mjs",
     "report:song": "vitest run --config tools/analysis/vitest.config.mjs",
     "balance": "node tools/browser/balance.mjs",
+    "patch-levels": "node tools/browser/patch-levels.mjs",
     "analyze:midi": "node tools/analysis/reference.mjs"
   },
   "devDependencies": {

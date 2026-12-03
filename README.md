@@ -219,6 +219,8 @@ npm run build
 npm run check:songs
 npm run check:generators
 npm run balance -- <song>
+npm run compose:check -- <song> [--quick] [--watch]
+npm run patch-levels -- [--write] [style]
 ```
 
 Dev tools (the song arranger and browser checks) are described in [tools/README.md](tools/README.md).
