@@ -8,10 +8,10 @@
 #   new voicing on the second pair, swelling in over the first eight bars; chords:
 #   bank:pizzicato, a soft 3/4 pulse on beats 1 and 3 (beat 1 only from 121), a few ticks
 #   either side of the beat and velocities moving by 8-12; lead: grand-piano, twelve sparse
-#   phrases, one per eight bars, single notes and two-note intervals with long silences;
+#   phrases, six to ten bars apart, single notes and two-note intervals with long silences;
 #   counter: bank:oboe, only 97-120, answering each piano phrase one bar later and always
 #   softer; bass: bank:string-bass, one long note per chord from 49 to 120, written an octave
-#   above sounding so it sounds C#1-C#3 (the patch plays an octave down), never louder than
+#   above sounding so it sounds A1-E2 (the patch plays an octave down), never louder than
 #   the pizzicato.
 # Harmony - C#m9 | Amaj9 | Eadd9 | Bsus2, four bars each. The A# of C# Dorian is used once,
 #   as a short passing note over Amaj9 at bar 118. The turn is Dmaj9 (bII, the Neapolitan)
@@ -23,8 +23,8 @@
 # Form - 1-24 pad alone, pizzicato at 17; 25-48 piano; 49-72 bass and open voicings; 73-96
 #   the turn; 97-120 oboe; 121-144 unwind with oboe and piano gone, pizzicato on beat 1
 #   only, then pad alone. The last four bars are the opening C#m9 without its fifth, faded
-#   to silence over the pad vol@; bar 1 fades in the same way, so bar 144 leads back to bar 1
-#   with no bump.
+#   to 0.3 over the pad vol@; bar 1 starts at 0.3 and swells back over four bars, so on repeat
+#   bar 144 leads into bar 1 at the same level instead of dipping to silence.
 # Mix - the whole piece is written to be played quietly, so the pad is at vol 1 with high
 #   velocities (a dark pad at vol 0.3 disappears in this engine), the pizzicato is soft but
 #   present, and levels are set with npm run balance, not guessed.
@@ -75,9 +75,8 @@ key: C# minor
 tempo: 72
 time: 3/4
 about: Rain on a night window: a dark pad, a soft pizzicato waltz pulse, sparse piano and a late oboe answer, turning once through D major before the room goes quiet. Loops cleanly; turn on repeat for endless studying.
-# balance-ok @49-120 bass: a continuous low root under a sparse piano; its playing loudness stays below the pizzicato, while the plain-RMS rule reads the held note over the piano silence.
 
-track pad role=pad inst=bank:dark-pad vol=1 pan=0 vol@1-8=0..1 vol@141-144=1..0
+track pad role=pad inst=bank:dark-pad vol=1 pan=0 vol@1-4=0.3..1 vol@141-144=1..0.3
 # 1-8: Pad alone: the window at night
 | [C#3 E3 B3 D#4]/2.+12:118~ | [C#3 E3 B3 D#4]/2. | [C#3 E3 G#3 B3]/2.+18:120~ | [C#3 E3 G#3 B3]/2. |
 | [A2 C#3 G#3 B3]/2.+8:116~ | [A2 C#3 G#3 B3]/2. | [A2 E3 G#3 B3]/2.+22:122~ | [A2 E3 G#3 B3]/2. |
@@ -118,7 +117,7 @@ track pad role=pad inst=bank:dark-pad vol=1 pan=0 vol@1-8=0..1 vol@141-144=1..0
 | [C#3 G#3 B3 C#4]/2.+12:118~ | [C#3 G#3 B3 C#4]/2. | [C#3 G#3 B3 G#4]/2.+18:120~ | [C#3 G#3 B3 G#4]/2. |
 | [A2 C#3 G#3 C#4]/2.+8:116~ | [A2 C#3 G#3 C#4]/2. | [A2 E3 G#3 C#4]/2.+22:122~ | [A2 E3 G#3 C#4]/2. |
 # 105-112: Oboe answers: the highest phrases
-| [E3 B3 G#3 F#4]/2.+14:114~ | [E3 B3 G#3 F#4]/2. | [E3 B3 G#4 F#4]/2.+10:120~ | [E3 B3 G#4 F#4]/2. |
+| [E3 G#3 B3 F#4]/2.+14:114~ | [E3 G#3 B3 F#4]/2. | [E3 B3 F#4 G#4]/2.+10:120~ | [E3 B3 F#4 G#4]/2. |
 | [B2 F#3 B3 C#4]/2.+12:118~ | [B2 F#3 B3 C#4]/2. | [B2 F#3 C#4 F#4]/2.+18:120~ | [B2 F#3 C#4 F#4]/2. |
 # 113-120: The last answer, with the Dorian A#
 | [C#3 G#3 B3 C#4]/2.+8:116~ | [C#3 G#3 B3 C#4]/2. | [C#3 G#3 B3 G#4]/2.+22:122~ | [C#3 G#3 B3 G#4]/2. |
@@ -160,8 +159,8 @@ track chords role=chords inst=bank:pizzicato vol=1 vol.ambient=2.6 pan=0.18 vol@
 | [C#3 G#3 B3]/2:94 [D#4 G#4]/4-4:88 | [C#3 G#3 B3]/2+1:90 [D#4 G#4]/4-2:84 | [C#3 G#3 B3]/2+2:100 [D#4 G#4]/4+1:94 | [C#3 G#3 B3]/2+1:96 [D#4 G#4]/4+2:90 |
 | [C#3 E3 B3]/2:88 [C#4 E4]/4-1:82 | [C#3 E3 B3]/2+2:98 [C#4 E4]/4:92 | [C#3 E3 B3]/2+1:92 [C#4 E4]/4-3:86 | [C#3 E3 B3]/2:100 [C#4 E4]/4+1:94 |
 # 73-80: The turn: Dmaj9, eight bars of borrowed light
-| [D3 A3 E4]/2:92 [F#4 A4]/4-4:86 | [D3 A3 E4]/2+1:88 [F#4 A4]/4-2:82 | [D3 A3 E4]/2+2:98 [F#4 A4]/4+1:92 | [D3 A3 E4]/2+1:94 [F#4 A4]/4+2:88 |
-| [D3 A3 E4]/2:86 [F#4 A4]/4-1:80 | [D3 A3 E4]/2+2:96 [F#4 A4]/4:90 | [D3 A3 E4]/2+1:90 [F#4 A4]/4-3:84 | [D3 A3 E4]/2:98 [F#4 A4]/4+1:92 |
+| [D3 A3 E4]/2:92 [A4 C#5]/4-4:86 | [D3 A3 E4]/2+1:88 [A4 C#5]/4-2:82 | [D3 A3 E4]/2+2:98 [A4 C#5]/4+1:92 | [D3 A3 E4]/2+1:94 [A4 C#5]/4+2:88 |
+| [D3 A3 E4]/2:86 [A4 C#5]/4-1:80 | [D3 A3 E4]/2+2:96 [A4 C#5]/4:90 | [D3 A3 E4]/2+1:90 [A4 C#5]/4-3:84 | [D3 A3 E4]/2:98 [A4 C#5]/4+1:92 |
 # 81-88: Home again: the same loop, darker voicings
 | [C#3 G#3 B3]/2:92 [D#4 G#4]/4-4:86 | [C#3 G#3 B3]/2+1:88 [D#4 G#4]/4-2:82 | [C#3 G#3 B3]/2+2:98 [D#4 G#4]/4+1:92 | [C#3 G#3 B3]/2+1:94 [D#4 G#4]/4+2:88 |
 | [A2 C#3 E3]/2:86 [C#4 E4]/4-1:80 | [A2 C#3 E3]/2+2:96 [C#4 E4]/4:90 | [A2 C#3 E3]/2+1:90 [C#4 E4]/4-3:84 | [A2 C#3 E3]/2:98 [C#4 E4]/4+1:92 |
@@ -194,38 +193,38 @@ track piano role=lead inst=grand-piano vol=0.85 pan=-0.16
 # 17-24: Pizzicato enters: a soft 3/4 pulse
 | R*8 |
 # 25-32: Piano enters: the first sparse phrase
-| G#4/2.+2:124 | F#4/2-2:118 E4/4-4:112 | B3/2.+1:116 | R |
+| G#4/2.+2:122 | F#4/2-2:118 E4/4-4:112 | B3/2.+1:116 | R |
 | R | R | R | R |
 # 33-40: Piano: a high answer over A
-| R | R | E4/2.+1:122 | D#4/2-3:116 C#4/4+2:110 |
-| B4/2.-1:118 | R | R | R |
+| R | R | r/4 E4/4+2:116 G#4/4-1:118 | B4/2+1:122 G#4/4-2:112 |
+| [E4 C#5]/2.+1:116 | R | R | R |
 # 41-48: Piano: the line opens
 | R | R | R | R |
-| F#4/2.+2:120 | C#5/2-2:126 B4/4-4:120 | F#4/2.+1:114 | R |
+| F#4/4.+2:120 B4/8-2:112 C#5/4+1:118 | [F#4 B4]/2.-2:116 | R | R |
 # 49-56: Bass enters: the voicings open
 | R | R | R | R |
-| C#5/2.+2:124 | B4/2-2:118 A4/4+1:114 | E4/2.-3:116 | R |
+| C#5/2+2:124 B4/4-2:114 | A4/2.+1:120 | [E4 A4]/2-3:110 r/4 | R |
 # 57-64: Open voicings over the bass
 | R | R | R | R |
-| F#4/2.+1:118 | C#5/2+2:124 B4/4-2:118 | F#4/2.-4:112 | R |
+| r/2 F#4/4+2:114 | C#5/2.-2:124 | B4/4+1:116 F#4/2-3:110 | R |
 # 65-72: The last cycle before the turn
 | R | R | R | R |
-| C#5/2.+2:122 | B4/2-2:116 C#5/4+1:120 | E4/2.-3:114 | R |
+| E5/4.+2:120 C#5/8-1:112 B4/4+1:116 | C#5/2.-2:118 | [E4 B4]/2-3:108 r/4 | R |
 # 73-80: The turn: Dmaj9, eight bars of borrowed light
 | R | R | R | R |
-| F#4/2.+2:122 | E4/2-2:116 A4/4+1:120 | E4/2.+1:114 | R |
+| A4/4+2:118 C#5/2-1:124 | E5/2+1:120 C#5/4-2:112 | [F#4 C#5]/2.+1:114 | R |
 # 81-88: Home again: the same loop, darker voicings
-| R | R | E4/2.+2:118 | D#4/2-2:112 C#4/4-4:108 |
-| A4/2.+1:114 | R | R | R |
+| R | R | C#4/2+2:114 D#4/4-2:108 | E4/2.+1:118 |
+| [C#4 A4]/2.+2:112 | R | R | R |
 # 89-96: The oboe at the door
-| G#4/2.+2:122 | F#4/2-2:116 E4/4+1:112 | B3/2.-3:114 | R |
+| B3/4+2:112 E4/4-1:116 F#4/4+1:118 | G#4/2.-2:124 | F#4/2+1:114 r/4 | R |
 | R | R | R | R |
 # 97-104: Oboe answers the piano, one bar later
-| C#5/2.+2:126 | B4/2-2:120 G#4/4+1:116 | E4/2.-3:118 | R |
+| C#5/2.+2:124 | B4/4-2:116 G#4/2+1:118 | E4/2.-3:112 | R |
 | R | R | R | R |
 # 105-112: Oboe answers: the highest phrases
-| R | R | G#4/2.+2:124 | F#4/2-2:118 E4/4+1:114 |
-| F#4/2.-3:116 | R | R | R |
+| R | R | G#4/4.+2:120 F#4/8-1:112 E4/4+1:114 | [E4 B4]/2.-2:116 |
+| F#4/2.-3:112 | R | R | R |
 # 113-120: The last answer, with the Dorian A#
 | R | R | R | R |
 | B4/2.+2:122 | A4/8-2:116 A#4/16+1:112 B4/16-4:114 C#5/2+2:122 | B4/2-2:118 A4/4+1:114 | R |
@@ -262,14 +261,14 @@ track oboe role=counter inst=bank:oboe vol=0.65 pan=0.22
 # 89-96: The oboe at the door
 | R*8 |
 # 97-104: Oboe answers the piano, one bar later
-| R | E5/2.+2:86 | C#5/2-2:82 B4/4+1:78 | B4/2.+2:82 |
+| R | r/2 E5/4+2:86 | D#5/2-2:82 C#5/4+1:78 | B4/2.+2:80 |
 | R | R | R | R |
 # 105-112: Oboe answers: the highest phrases
-| R | R | R | B4/2.+2:86 |
-| C#5/2-2:82 B4/4+1:78 | B4/2.+2:82 | R | R |
+| R | R | R | r/4 F#5/2+2:86 |
+| C#5/2-2:82 F#5/4+1:78 | C#5/2.+2:80 | R | R |
 # 113-120: The last answer, with the Dorian A#
 | R | R | R | R |
-| R | E5/2.+2:86 | C#5/2-2:82 E5/4+1:78 | C#5/2.+2:82 |
+| R | E5/2.+2:86 | r/4 C#5/4-2:82 E5/4+1:80 | A4/2.+2:80 |
 # 121-128: Unwind: oboe and piano gone, pizzicato on beat one
 | R*8 |
 # 129-136: Unwind: the pulse thins

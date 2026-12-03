@@ -285,11 +285,11 @@ Night Window has its own script (`arranger/night-window.mjs`): a 6:00 chamber-am
 72 BPM in 3/4 in C# minor, 144 bars. The four-chord loop (C#m9, Amaj9, Eadd9, Bsus2, four bars
 each) is voiced afresh for each era, and the pad changes voicing every two bars; the turn is
 Dmaj9 for eight bars at 73. The pizzicato's beats 1 and 3 and the piano's twelve sparse phrases
-carry small early/late offsets and uneven velocities, the oboe answers the last three piano
-phrases one bar later, and the string bass (written an octave above sounding) holds one note per
-chord from 49 to 120. The script checks every bar against 2880 ticks and writes the `# chords:`
+carry small early/late offsets and uneven velocities, each piano phrase has its own rhythm, the
+oboe answers the last three piano phrases one bar later, and the string bass (written an octave
+above sounding) holds one note per chord from 49 to 120. The script checks every bar against 2880 ticks and writes the `# chords:`
 map, so the song parses with 0 clashes and 0 off-chord. The last four bars are the opening C#m9
-without its fifth, faded to silence into bar 1's fade-in.
+without its fifth, faded to 0.3, the level bar 1 swells up from, so a repeat has no dip.
 
 ```bash
 node tools/arranger/night-window.mjs tmp/nw

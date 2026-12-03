@@ -33,7 +33,7 @@ than guessing.
 | Lantern Ward | Orchestral | Tencent HY 4 (with Claude) | — | — | — |
 | Shortwave | Lo-fi | GLM (with Claude) | — | — | — |
 | Third Rail | Lo-fi | DeepSeek | — | — | — |
-| Night Window | Ambient | Ergo 1.0 | — | — | — |
+| Night Window | Ambient | Ergo 1.0 | — | — | Piano phrases given their own rhythms (11 of 12 shared one), oboe answers varied, C# added to the Dmaj9 turn, loop fade no longer dips to silence |
 | Reading Room | Ambient | Qwen 4-Max | $1.425 / $4.275 | $0.92 | Velocities lifted about 7 dB: the whole piece played 6-10 dB under the other Ambient songs |
 
 Claude's own originals (Night Shift, Save Point, Underpass, Ivory and Ash, Last
@@ -70,10 +70,31 @@ Stop) aren't listed, and neither is Midnight Arcade (Claude's first, reworked by
   far too quiet (pad -32 LU, pizzicato -46 LU, piano -35 LU): the pad went to vol 1 with
   near-top velocities, the piano was lifted 40 velocity points, and the quiet pizzicato patch
   needed `vol.ambient=2.6` to sit at about -30 LU without making its written velocities loud.
-- **Fixed after:** none yet; the checks pass and the piece is waiting for a listen. The
-  continuous bass reads 3-4 dB over the sparse piano on the balance check's plain-RMS rule in
-  several sections between 57 and 104, so its 49-120 range is explained in the song with a
-  `# balance-ok`; its playing loudness is below the pizzicato, as the brief asks.
+- **Fixed after (Claude review, 2026-12-03):** every check passed, but the material repeated.
+  11 of the 12 piano phrases shared one rhythm (long note, half and quarter stepping down, long
+  note), the phrase at 89 was the phrase at 25 note for note, and 107 nearly so; the plan's
+  two-note intervals never appeared. The phrases were rewritten keeping their bars, register and
+  falling close, each with its own rhythm, five ending on a dyad, and 89 turning the motif
+  upward. The three oboe answers were one figure three times; they now differ (falling to B,
+  climbing to F#5, settling on the root A) and enter on beats the piano leaves open. The
+  "Dmaj9" turn had no C# in any part, so it sounded as Dadd9: the pizzicato's upper pluck is
+  now A-C# and the piano carries C# high above the low D. The pad faded to silence over bars
+  141-144 and back over 1-8, a dip on repeat, not a seamless loop; it now fades only to 0.3
+  and swells back over four bars. The bass range in the plan was corrected (it sounds A1-E2,
+  not C#1-C#3), and the piano and oboe velocities are written as played instead of lifted by
+  +40 and +32 in code. Still for a listen: the pizzicato's `vol.ambient=2.6` leaves its plucks
+  peaking near -1 dB on the track (the master limiter catches them), and the microtiming the
+  brief asked for (+2 to -4 ticks, about 3 ms) is too small to hear.
+- **Balance note:** the continuous bass read 3-4 dB over the sparse piano because the balance
+  check compared the bass by its whole-section average, silence included, while every other part
+  was compared by playing loudness. The check now compares the bass by playing loudness too, so
+  the song's `# balance-ok` line for the bass was removed.
+- **Workflow feedback from the run** (Ergo's own report): gain staging was found by rendering
+  (now docs/patch-levels.md), the bass rule above, the slow generate-check loop (now
+  `npm run compose:check -- <song> [--quick] [--watch]`), and the report's flat-velocity flag
+  (sd under 6) firing on every track of a brief that asked for gentle 8-12 point variation (now
+  sd under 2). Its last point stands: the checks cannot hear whether the lilt calms or bores,
+  so the report now also flags a lead whose phrases mostly share one rhythm or contour.
 - **Credit:** `PI_MODEL` in the run environment read `amazon/ergo-1.0`; it is written as
   Ergo 1.0 (family Ergo, version 1.0), so the app shows `Ergo & SZ`.
 

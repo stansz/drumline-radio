@@ -8,10 +8,10 @@
 //   new voicing on the second pair, swelling in over the first eight bars; chords:
 //   bank:pizzicato, a soft 3/4 pulse on beats 1 and 3 (beat 1 only from 121), a few ticks either
 //   side of the beat and velocities moving by 8-12; lead: grand-piano, twelve sparse phrases,
-//   one per eight bars, single notes and two-note intervals with long silences; counter:
+//   six to ten bars apart, single notes and two-note intervals with long silences; counter:
 //   bank:oboe, only 97-120, answering each piano phrase one bar later and always softer; bass:
 //   bank:string-bass, one long note per chord from 49 to 120, written an octave above sounding
-//   so it sounds C#1-C#3 (the patch plays an octave down), never louder than the pizzicato.
+//   so it sounds A1-E2 (the patch plays an octave down), never louder than the pizzicato.
 // Harmony - C#m9 | Amaj9 | Eadd9 | Bsus2, four bars each. The A# of C# Dorian is used once,
 //   as a short passing note over Amaj9 at bar 118. The turn is Dmaj9 (bII, the Neapolitan) for
 //   eight bars at 73-80, then the loop returns at 81. Voicings change by era: low and close for
@@ -20,8 +20,9 @@
 //   major seventh (upper parts stay on B-C#-E) or leaves it out (so the piano can sing A).
 // Form - 1-24 pad alone, pizzicato at 17; 25-48 piano; 49-72 bass and open voicings; 73-96 the
 //   turn; 97-120 oboe; 121-144 unwind with oboe and piano gone, pizzicato on beat 1 only, then
-//   pad alone. The last four bars are the opening C#m9 without its fifth, faded to silence over
-//   the pad's vol@; bar 1 fades in the same way, so bar 144 leads back to bar 1 with no bump.
+//   pad alone. The last four bars are the opening C#m9 without its fifth, faded to 0.3 over the
+//   pad's vol@; bar 1 starts at 0.3 and swells back over four bars, so on repeat bar 144 leads
+//   into bar 1 at the same level instead of dipping to silence.
 // Mix - the whole piece is written to be played quietly, so the pad is at vol 1 with high
 //   velocities (a dark pad at vol 0.3 disappears in this engine), the pizzicato is soft but
 //   present, and levels are checked with npm run balance, not guessed.
@@ -55,7 +56,8 @@ function eventBar(events, bar) {
       tokens.push(rests(event.rest));
       used += event.rest;
     } else {
-      tokens.push(note(event.midi, event.ticks, event.v, event.off));
+      const play = Array.isArray(event.midi) ? chord : note;
+      tokens.push(play(event.midi, event.ticks, event.v, event.off));
       used += event.ticks;
     }
   }
@@ -104,8 +106,8 @@ const PAD = {
     Bsus2: [[47, 54, 61, 73], [47, 54, 61, 71]],
   },
   turn: {
-    // No C# in the pad: D and its major seventh stay a semitone apart only in the
-    // pizzicato's colour tone, not as a low rub against the bass.
+    // No C# in the pad: the major seventh is the pizzicato's upper pluck and the piano's, an
+    // octave and more above the low D, so it colours the chord without a low rub on the bass.
     Dmaj9: [[50, 57, 64, 66], [50, 57, 66, 69]],
     'C#m9': [[49, 56, 59, 61], [49, 56, 61, 68]],
     Amaj9: [[45, 49, 56, 64], [45, 52, 56, 64]],
@@ -115,7 +117,7 @@ const PAD = {
   oboe: {
     'C#m9': [[49, 56, 59, 61], [49, 56, 59, 68]],
     Amaj9: [[45, 49, 56, 61], [45, 52, 56, 61]],
-    Eadd9: [[52, 59, 56, 66], [52, 59, 68, 66]],
+    Eadd9: [[52, 56, 59, 66], [52, 59, 66, 68]],
     Bsus2: [[47, 54, 59, 61], [47, 54, 61, 66]],
   },
   unwind: {
@@ -169,7 +171,7 @@ const PIZZ = {
     Amaj9: { low: [49, 52, 59], high: [61, 64] },
     Eadd9: { low: [52, 59, 66], high: [68, 71] },
     Bsus2: { low: [47, 54, 61], high: [66, 71] },
-    Dmaj9: { low: [50, 57, 64], high: [66, 69] },
+    Dmaj9: { low: [50, 57, 64], high: [69, 73] },
   },
   C: {
     'C#m9': { low: [49, 59], high: [64, 68] },
@@ -206,73 +208,86 @@ function pizzBars() {
 }
 
 // ----------------------------------------------------------------------------------------- piano
-// One phrase per eight bars, each two or three bars long, then silence. Notes are written as
-// [midi, ticks, velocity, offset] per bar; the first note of a phrase is always late, never early.
+// One phrase per six to ten bars, each two or three bars long, then silence. Notes are written as
+// [midi or [dyad], ticks, velocity, offset] per bar, with a rest as [null, ticks]; the first
+// note of a phrase is always late, never early. The first phrase states the motif (a long note,
+// a step down, a long note); the others keep its register and its falling close but each has its
+// own rhythm, and some end on a two-note interval, so the twelve don't sound like one on repeat.
 const PHRASES = {
-  25: [[68, 2880, 84, 2]],
-  26: [[66, 1920, 78, -2], [64, 960, 72, -4]],
-  27: [[59, 2880, 76, 1]],
-  35: [[64, 2880, 82, 1]],
-  36: [[63, 1920, 76, -3], [61, 960, 70, 2]],
-  37: [[71, 2880, 78, -1]],
-  45: [[66, 2880, 80, 2]],
-  46: [[73, 1920, 86, -2], [71, 960, 80, -4]],
-  47: [[66, 2880, 74, 1]],
-  53: [[73, 2880, 84, 2]],
-  54: [[71, 1920, 78, -2], [69, 960, 74, 1]],
-  55: [[64, 2880, 76, -3]],
-  61: [[66, 2880, 78, 1]],
-  62: [[73, 1920, 84, 2], [71, 960, 78, -2]],
-  63: [[66, 2880, 72, -4]],
-  69: [[73, 2880, 82, 2]],
-  70: [[71, 1920, 76, -2], [73, 960, 80, 1]],
-  71: [[64, 2880, 74, -3]],
-  77: [[66, 2880, 82, 2]],
-  78: [[64, 1920, 76, -2], [69, 960, 80, 1]],
-  79: [[64, 2880, 74, 1]],
-  83: [[64, 2880, 78, 2]],
-  84: [[63, 1920, 72, -2], [61, 960, 68, -4]],
-  85: [[69, 2880, 74, 1]],
-  89: [[68, 2880, 82, 2]],
-  90: [[66, 1920, 76, -2], [64, 960, 72, 1]],
-  91: [[59, 2880, 74, -3]],
-  97: [[73, 2880, 86, 2]],
-  98: [[71, 1920, 80, -2], [68, 960, 76, 1]],
-  99: [[64, 2880, 78, -3]],
-  107: [[68, 2880, 84, 2]],
-  108: [[66, 1920, 78, -2], [64, 960, 74, 1]],
-  109: [[66, 2880, 76, -3]],
-  117: [[71, 2880, 82, 2]],
-  118: [[69, 480, 76, -2], [70, 240, 72, 1], [71, 240, 74, -4], [73, 1920, 82, 2]],
-  119: [[71, 1920, 78, -2], [69, 960, 74, 1]],
+  // Eadd9: the motif.
+  25: [[68, 2880, 122, 2]],
+  26: [[66, 1920, 118, -2], [64, 960, 112, -4]],
+  27: [[59, 2880, 116, 1]],
+  // C#m9 into Amaj9 (the pad keeps G#, so the piano stays on B-C#-E).
+  35: [[null, 960], [64, 960, 116, 2], [68, 960, 118, -1]],
+  36: [[71, 1920, 122, 1], [68, 960, 112, -2]],
+  37: [[[64, 73], 2880, 116, 1]],
+  // Bsus2.
+  45: [[66, 1440, 120, 2], [71, 480, 112, -2], [73, 960, 118, 1]],
+  46: [[[66, 71], 2880, 116, -2]],
+  // Amaj9 without the pad's seventh: the piano sings A.
+  53: [[73, 1920, 124, 2], [71, 960, 114, -2]],
+  54: [[69, 2880, 120, 1]],
+  55: [[[64, 69], 1920, 110, -3]],
+  // Bsus2: a late pickup.
+  61: [[null, 1920], [66, 960, 114, 2]],
+  62: [[73, 2880, 124, -2]],
+  63: [[71, 960, 116, 1], [66, 1920, 110, -3]],
+  // Amaj9 with the pad's seventh: B-C#-E only.
+  69: [[76, 1440, 120, 2], [73, 480, 112, -1], [71, 960, 116, 1]],
+  70: [[73, 2880, 118, -2]],
+  71: [[[64, 71], 1920, 108, -3]],
+  // Dmaj9: the piano gives the turn its major seventh, C#, high above the low D.
+  77: [[69, 960, 118, 2], [73, 1920, 124, -1]],
+  78: [[76, 1920, 120, 1], [73, 960, 112, -2]],
+  79: [[[66, 73], 2880, 114, 1]],
+  // C#m9 into Amaj9 without the seventh.
+  83: [[61, 1920, 114, 2], [63, 960, 108, -2]],
+  84: [[64, 2880, 118, 1]],
+  85: [[[61, 69], 2880, 112, 2]],
+  // Eadd9: the motif turned upward.
+  89: [[59, 960, 112, 2], [64, 960, 116, -1], [66, 960, 118, 1]],
+  90: [[68, 2880, 124, -2]],
+  91: [[66, 1920, 114, 1]],
+  // C#m9: the oboe answers from 98.
+  97: [[73, 2880, 124, 2]],
+  98: [[71, 960, 116, -2], [68, 1920, 118, 1]],
+  99: [[64, 2880, 112, -3]],
+  // Eadd9 into Bsus2.
+  107: [[68, 1440, 120, 2], [66, 480, 112, -1], [64, 960, 114, 1]],
+  108: [[[64, 71], 2880, 116, -2]],
+  109: [[66, 2880, 112, -3]],
+  // Amaj9 without the seventh, with the Dorian A# as a passing note.
+  117: [[71, 2880, 122, 2]],
+  118: [[69, 480, 116, -2], [70, 240, 112, 1], [71, 240, 114, -4], [73, 1920, 122, 2]],
+  119: [[71, 1920, 118, -2], [69, 960, 114, 1]],
 };
+const toEvents = (events) => events.map(([midi, ticks, v, off]) => (midi === null ? { rest: ticks } : { midi, ticks, v, off }));
 function pianoBars() {
   const bars = times(BARS, () => R);
-  for (const [bar, events] of Object.entries(PHRASES)) {
-    bars[Number(bar) - 1] = eventBar(events.map(([midi, ticks, v, off]) => ({ midi, ticks, v: v + 40, off })), Number(bar));
-  }
+  for (const [bar, events] of Object.entries(PHRASES)) bars[Number(bar) - 1] = eventBar(toEvents(events), Number(bar));
   return bars;
 }
 
 // ------------------------------------------------------------------------------------------ oboe
-// Each answer starts exactly one bar after its piano phrase, uses different chord tones in a
-// higher register, and sits well under the piano's velocity. It never doubles a piano pitch.
+// Each answer starts one bar after its piano phrase, enters on a beat the piano leaves open, sits
+// higher, and stays well under the piano. It never takes a pitch the piano is sounding. The three
+// answers differ: the first falls to B, the second climbs to F#5 and settles on C#, the last
+// comes down to the root A as the piano and oboe leave.
 const OBOE = {
-  98: [[76, 2880, 54, 2]],
-  99: [[73, 1920, 50, -2], [71, 960, 46, 1]],
-  100: [[71, 2880, 50, 2]],
-  108: [[71, 2880, 54, 2]],
-  109: [[73, 1920, 50, -2], [71, 960, 46, 1]],
-  110: [[71, 2880, 50, 2]],
-  118: [[76, 2880, 54, 2]],
-  119: [[73, 1920, 50, -2], [76, 960, 46, 1]],
-  120: [[73, 2880, 50, 2]],
+  98: [[null, 1920], [76, 960, 86, 2]],
+  99: [[75, 1920, 82, -2], [73, 960, 78, 1]],
+  100: [[71, 2880, 80, 2]],
+  108: [[null, 960], [78, 1920, 86, 2]],
+  109: [[73, 1920, 82, -2], [78, 960, 78, 1]],
+  110: [[73, 2880, 80, 2]],
+  118: [[76, 2880, 86, 2]],
+  119: [[null, 960], [73, 960, 82, -2], [76, 960, 80, 1]],
+  120: [[69, 2880, 80, 2]],
 };
 function oboeBars() {
   const bars = times(BARS, () => R);
-  for (const [bar, events] of Object.entries(OBOE)) {
-    bars[Number(bar) - 1] = eventBar(events.map(([midi, ticks, v, off]) => ({ midi, ticks, v: v + 32, off })), Number(bar));
-  }
+  for (const [bar, events] of Object.entries(OBOE)) bars[Number(bar) - 1] = eventBar(toEvents(events), Number(bar));
   return bars;
 }
 
@@ -332,7 +347,7 @@ const HEAD = formHeader(FORM);
 if (HEAD.chords.length !== BARS) throw new Error(`form has ${HEAD.chords.length} bars`);
 
 const tracks = [
-  { id: 'pad', head: 'role=pad inst=bank:dark-pad vol=1 pan=0 vol@1-8=0..1 vol@141-144=1..0', bars: padBars() },
+  { id: 'pad', head: 'role=pad inst=bank:dark-pad vol=1 pan=0 vol@1-4=0.3..1 vol@141-144=1..0.3', bars: padBars() },
   { id: 'chords', head: 'role=chords inst=bank:pizzicato vol=1 vol.ambient=2.6 pan=0.18 vol@17-20=0..1 vol@133-136=1..0', bars: pizzBars() },
   { id: 'piano', head: 'role=lead inst=grand-piano vol=0.85 pan=-0.16', bars: pianoBars() },
   { id: 'oboe', head: 'role=counter inst=bank:oboe vol=0.65 pan=0.22', bars: oboeBars() },
@@ -359,10 +374,10 @@ const comment = [
   '#   new voicing on the second pair, swelling in over the first eight bars; chords:',
   '#   bank:pizzicato, a soft 3/4 pulse on beats 1 and 3 (beat 1 only from 121), a few ticks',
   '#   either side of the beat and velocities moving by 8-12; lead: grand-piano, twelve sparse',
-  '#   phrases, one per eight bars, single notes and two-note intervals with long silences;',
+  '#   phrases, six to ten bars apart, single notes and two-note intervals with long silences;',
   '#   counter: bank:oboe, only 97-120, answering each piano phrase one bar later and always',
   '#   softer; bass: bank:string-bass, one long note per chord from 49 to 120, written an octave',
-  '#   above sounding so it sounds C#1-C#3 (the patch plays an octave down), never louder than',
+  '#   above sounding so it sounds A1-E2 (the patch plays an octave down), never louder than',
   '#   the pizzicato.',
   '# Harmony - C#m9 | Amaj9 | Eadd9 | Bsus2, four bars each. The A# of C# Dorian is used once,',
   '#   as a short passing note over Amaj9 at bar 118. The turn is Dmaj9 (bII, the Neapolitan)',
@@ -374,8 +389,8 @@ const comment = [
   '# Form - 1-24 pad alone, pizzicato at 17; 25-48 piano; 49-72 bass and open voicings; 73-96',
   '#   the turn; 97-120 oboe; 121-144 unwind with oboe and piano gone, pizzicato on beat 1',
   '#   only, then pad alone. The last four bars are the opening C#m9 without its fifth, faded',
-  '#   to silence over the pad vol@; bar 1 fades in the same way, so bar 144 leads back to bar 1',
-  '#   with no bump.',
+  '#   to 0.3 over the pad vol@; bar 1 starts at 0.3 and swells back over four bars, so on repeat',
+  '#   bar 144 leads into bar 1 at the same level instead of dipping to silence.',
   '# Mix - the whole piece is written to be played quietly, so the pad is at vol 1 with high',
   '#   velocities (a dark pad at vol 0.3 disappears in this engine), the pizzicato is soft but',
   '#   present, and levels are set with npm run balance, not guessed.',
@@ -399,7 +414,6 @@ const text = [
   ...HEAD.chordLines,
   ...HEAD.formLines,
   ...meta,
-  '# balance-ok @49-120 bass: a continuous low root under a sparse piano; its playing loudness stays below the pizzicato, while the plain-RMS rule reads the held note over the piano silence.',
   '',
   ...tracks.flatMap((t) => [`track ${t.id} ${t.head}`, writeBlock(t.bars, marks, { collapseRests: true }), '']),
 ].join('\n');
