@@ -512,7 +512,7 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
   change. It renders the 75 patches in four songs through the balance check, a few minutes in all.
 - **timbre:** renders one note per patch offline and counts its strong harmonics, to catch a lead
   that will sound like a flute (one to three harmonics is a near-sine). It needs `npm run dev`
-  instead of the preview server, because it imports the audio code from `src/`:
+  instead of the preview server, because it imports the engine through `tools/browser/toneweft.ts`:
   `node tools/browser/timbre.mjs lofi soft-flute,radio-lead` (style, patches, optional MIDI note).
 
 `browser/cdp.mjs` is the shared helper. It launches headless Edge, or on Linux and macOS the first

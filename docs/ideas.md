@@ -55,10 +55,12 @@ exports any song in any style for a normal DJ setup; a DJ mode inside the app wo
 - **Tempo:** a tempo control and a BPM display. Changing tempo just plays the notes faster, so there
   is no pitch shift or time-stretch warble.
 - **Stems:** mute and solo per track. Every track already has its own channel in the engine.
-- **Loops:** hold a section (a drum intro, a breakdown) while mixing the next song in.
+- **Loops:** hold a section (a drum intro, a breakdown) while mixing the next song in. Toneweft's
+  `Engine.setLoop({ fromBar, toBar })` already loops bars; the radio doesn't use it yet.
 - **Live remix:** style changes already work mid-song, so a set can fade a track from Techno into
   Ambient in a breakdown.
 - **Two decks and a crossfader:** the biggest piece: two engines playing at once, beat-matched.
+  Toneweft's `EngineOptions.destination` can route each engine into its own deck gain.
 
 The first three are small; the two decks are a real project.
 

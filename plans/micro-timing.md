@@ -1,7 +1,8 @@
 # Micro-timing plan
 
 Per-note pocket. Decided 2026-11-05: Option A (±240 ticks), no scheduler change. Handed to dsh to
-build; this file records the design.
+build; this file records the design. The parser and timing it names have since moved to
+[Toneweft](https://github.com/Old-GenS/toneweft), so its `src/music/` paths are Toneweft's.
 
 ## Problem
 

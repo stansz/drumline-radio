@@ -33,8 +33,9 @@ It looks like a hi-fi radio tuner and plays the songs with a Web Audio synth:
 |---|---|
 | ![Ride of the Valkyries in the Orchestral style](docs/images/orchestral.png) | <img src="docs/images/phone.png" alt="The player on a phone" width="260"> |
 
-The sound engine, including the instrument bank and its plucked-string guitars, and how to add a
-patch or a style, are described in [docs/sound.md](docs/sound.md). To ask another AI model for a new
+The sound engine is [Toneweft](https://github.com/Old-GenS/toneweft), which started as this app's
+engine and is now its own package. The instrument bank, its plucked-string guitars, and how to add a
+patch or a style are described in [docs/sound.md](docs/sound.md). To ask another AI model for a new
 song, fill in the prompt template in [docs/song-prompt.md](docs/song-prompt.md).
 
 ## Songs

@@ -60,9 +60,9 @@ louder here than a plucked or struck patch at the same peak, as they do in a mix
 | pulse-arp | keys | -50 | chiptune, studio |
 | guitar-wall | pads | -30 | altrock, studio |
 | choir-ooh | pads | -30 | ambient, studio |
+| choir-aah | pads | -32 | studio |
 | warm-pad | pads | -33 | synthwave, studio |
 | cello | pads | -33 | cinematic, studio |
-| choir-aah | pads | -33 | studio |
 | dark-pad | pads | -35 | techno, studio |
 | string-pad | pads | -36 | orchestral, studio |
 | strings | pads | -38 | orchestral, studio |
@@ -88,5 +88,5 @@ louder here than a plucked or struck patch at the same peak, as they do in a mix
 | studio-kit | kits | -25 | cinematic, studio |
 | 909-kit | kits | -26 | techno, studio |
 | dusty-kit | kits | -27 | lofi, ambient, studio |
-| chip-kit | kits | -28 | chiptune, studio |
 | electro-kit | kits | -28 | studio |
+| chip-kit | kits | -29 | chiptune, studio |

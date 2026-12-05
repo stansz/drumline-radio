@@ -125,8 +125,10 @@ choirs (`choir-aah`, `choir-ooh`), a wordless vocal lead (`vox-lead`), `oboe`, `
 `pizzicato` by plain `inst=`.
 
 A new instrument goes into the bank under a new unique id (see
-[sound.md](sound.md#adding-a-patch-or-a-style)). Measure it with `timbre.mjs` (below) before a song
-depends on it.
+[sound.md](sound.md#adding-a-patch-or-a-style)). The bank is in Toneweft, so add it there and measure
+it with Toneweft's `npm run timbre` before a song depends on it; a song here can use it once this
+repo's pinned Toneweft commit is bumped. `timbre.mjs` (below) measures the patches of the pinned
+version.
 
 - **The flute problem.** A held, smooth tone with few harmonics and slow wobble, in a lead's
   register (about G4 to E5), sounds like a flute whatever it was meant to be. Lo-fi is prone to it:

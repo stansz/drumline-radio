@@ -114,6 +114,9 @@ track mel role=lead inst=saw-lead vol=0.7 pan=-0.25
   the song plays in that style, in place of `inst`. A name the style doesn't have plays the bank
   instrument of that name.
 - `pan` is optional, from -1 to 1, default 0.
+- `layer` is optional and matches `^[a-z][a-z0-9-]*$`, default `base`. Tracks with the same layer
+  share a fader that a host can fade with Toneweft's `setLayerVolume()`. The radio never fades
+  layers, so here it changes nothing.
 
 Options may come in any order. Every non-blank line after the `track` line, until the next `track`
 line or the end of the file, holds that track's notes.
@@ -156,8 +159,8 @@ A note name in a drums track, or a drum name in a pitched track, is an error.
 
 ## Notes and durations
 
-A single note is a pitch, an optional duration, an optional staccato mark, an optional offset, an
-optional velocity, and an optional tie or bend, in that order:
+A single note is a pitch, an optional duration, an optional staccato or ring mark, an optional
+offset, an optional velocity, and an optional tie or bend, in that order:
 
 ```
 C4/4      F#5/8'      G5/2:120      F5/2~      E5
@@ -187,6 +190,24 @@ default velocity is 100.
 ### Staccato
 
 A `'` after the duration makes the note staccato. It plays for half its written length.
+
+### Ring
+
+A `=` after the duration, followed by another duration, sets how long the note rings from its own
+start without changing the time it takes in the bar:
+
+```
+C4/8=/2 E4/8=/4. G4/4 r/2
+[C4 E4]/4=/1 r/2.
+```
+
+`C4/8=/2` takes an eighth of the bar and sounds for a half note, overlapping the notes after it. The
+ring uses the same duration syntax as a note (`/1` to `/64`, `.`, `..`, `t`). A ring that is no
+longer than the written note changes nothing. A ring cannot combine with staccato, and drums tracks
+cannot ring.
+
+In a tie or bend chain, a ring counts from the start of the token that carries it, and the chain
+sounds until the latest such ring end: `C4/4~ C4/4=/2 r/2` and `G4/4^ A4/4=/2 r/2`.
 
 ## Micro-timing
 
@@ -242,8 +263,8 @@ after it, or one followed by a rest or by different pitches, is an error.
 
 ## Bends
 
-A `^` after a note bends it to the next note. That next token must be a single note, not a chord or a
-rest. The two merge into one note that starts where the first one starts, lasts the sum of both
+A `^` after a note bends it to the next note. That next token must be a note, or a chord of the same
+written size when the source is a chord; a rest is an error. The two merge into one note that starts where the first one starts, lasts the sum of both
 written lengths, and keeps the first note's velocity and staccato flag; the second note becomes a
 bend to its pitch, which the voice glides to.
 
@@ -251,8 +272,20 @@ bend to its pitch, which the voice glides to.
 at 480 ticks and back to G4 at 960. A tie and a bend combine in either order and the pending note
 keeps growing, so `G4/4~ G4/4^ A4/2` holds G and then bends to A. A bend may reach across a bar line.
 
-Each bend glides over 0.1 seconds, or over half the time to the next bend point when that is closer.
-Staccato does not change the bend times.
+Each `^` bend glides over 0.1 seconds, or over half the time to the next bend point when that is
+closer. `^^` is a slow bend: it glides for the whole written duration of the next token, arriving at
+its end. The two can be mixed in one chain: `G4/16^^ A4/4~ A4/4`, `G4/16^^ A4/8^ G4/8`. Staccato does
+not change the bend times.
+
+A bend target may add or subtract 1 to 99 cents, written right after the octave: `G4/8^ G4+50c/4`
+bends a quarter tone up, `B4/8^ C5-25c/4` bends to a quarter of a half step under C5. Cents are only
+allowed on a bend target and on its tie continuations, which must repeat the same cents.
+
+A chord may bend to a chord with the same number of written notes. Voices pair lowest to lowest by
+sorted pitch; the target is sorted but not deduplicated, so a unison bend works:
+`[G4 B4]/8^ [A4 B4]/4` bends G4 to A4 while B4 holds, and `[A4 B4]/8^ [B4 B4]/4` bends A4 up to B4.
+A crossing target such as `[G4 B4]/8^ [C5 F4]/4` is sorted before pairing, so G4 bends down to F4
+and B4 up to C5. Cents and `^^` work on chord bends too.
 
 ## Whole-bar shortcuts
 
@@ -295,14 +328,16 @@ Every track must have the same number of bars.
 - A directive that names a bar past the end of the song, or a ramp whose end bar is not after its
   start bar.
 - A track with an unknown role, an id that does not match `^[a-z0-9-]+$` or an instrument that does
-  not match `^(bank:)?[a-z0-9-]+$`, a bad `vol`, `vol@` change, or `pan`, or a duplicate id.
+  not match `^(bank:)?[a-z0-9-]+$`, a bad `vol`, `vol@` change, `pan` or `layer`, or a duplicate id.
 - A drum name in a pitched track, or a note name in a drums track.
 - A pitch outside the role's range.
 - A bad velocity, either in `:VEL` or in `v=`.
 - An offset outside -240..240, a malformed offset, or an offset on a tie or bend continuation.
 - A bad duration, an unrecognised token, a broken tie, or a misplaced whole-bar shortcut.
-- A bend from or to a chord, a bend into a rest, a bend in a drums track, or a bend with no
-  following note.
+- A chord bending to a single note, a single note bending to a chord, chords of different sizes, a
+  bend into a rest, a bend in a drums track, or a bend with no following note.
+- Cents on anything but a bend target or its tie continuations.
+- A ring together with staccato, or a ring in a drums track.
 - A bar with the wrong number of ticks, tracks with different bar counts.
 - A header or directive line after the first track, and a song with no tracks.
 
@@ -320,10 +355,14 @@ arithmetic.
 Each bar's tempo is constant, so seconds per tick in a bar is `60 / (tempo * 960)`.
 `tickToSeconds` adds whole bars and then the part of the current bar. `secondsToTick` is its
 inverse, clamped to the length of the song. `barAt` finds the bar holding a tick. `buildTimeline`
-turns every note into a start and duration in seconds (staccato notes half their written length) and
+turns every note into a start and duration in seconds (staccato notes half their written length,
+ringing notes their ring length) and
 `notesBetween` finds the notes that start in a time window.
 
 ## Full example
+
+This is `tests/fixtures/features.song`, which `tests/view.test.ts` reads. It predates ring marks,
+cents, `^^`, chord bends and `layer`, so it doesn't use those.
 
 ```
 # Format fixture for the tests. Uses every feature at least once.

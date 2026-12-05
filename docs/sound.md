@@ -66,7 +66,9 @@ directions by one sine LFO, panned left and right and summed under a dry centre.
 Hz, `depth` is the peak delay swing in milliseconds, and `mix` is the wet level. It is opt-in, so
 patches without it sound exactly as before. `warm-pad`, `choir-aah`, and `choir-ooh` use it; the
 lead patches leave it off so their balance stays put. Keep `depth` around 2–5 ms for a chorus; above
-that it reads as a wobble. The dry attack stays sharp; only the wet side is delayed.
+that it reads as a wobble. The dry attack stays sharp; only the wet side is delayed. The engine builds one
+chorus per track and feeds every note on that track through it, rather than one per note, so a
+busy choir track costs one chorus.
 
 A patch can set `highpass: { hz, q }` to put a high-pass before its main filter. It is opt-in and
 clears low-mid build-up; `poly-stab` uses 320 Hz so the chord stabs sit above the bass instead of
@@ -384,7 +386,7 @@ masked them.
 
 ## Saving a song
 
-`renderSong` in `engine.ts` renders a song offline with an `OfflineAudioContext` at 44.1 kHz stereo,
+`renderSong` in Toneweft's `engine.ts` renders a song offline with an `OfflineAudioContext` at 44.1 kHz stereo,
 through the same engine, voices, and master chain as live play, plus a 3 s tail for reverb and delay.
 It books notes 2 s ahead in steps while rendering, so a long song never holds every voice at once.
 `node_modules/toneweft/src/audio/wav.ts` encodes the result as 16-bit PCM WAV.

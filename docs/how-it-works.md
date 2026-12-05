@@ -116,8 +116,8 @@ time, or **creative**, choices a person or a composing model makes for one song.
 | A song's own script, as a program | deterministic | No randomness: running it again writes the identical file (the drift test holds it to that) |
 | `lib.mjs` | deterministic | Plumbing only: note names, chord symbols, writing bars and sections, saving the file. It must never hold a musical choice |
 | `arranger.mjs` | deterministic, with shared defaults | Turns a recipe into a song the same way every time. Its accompaniment patterns (`walk`, `oompah`, `waltz`, ...) are a musical vocabulary every recipe song shares on purpose |
-| Parser, timing, roles, styles, instrument bank | deterministic | The same file and style always give the same notes, timing and patches |
-| Playback (engine and voices) | deterministic notes, small random noise | Notes and timing are exact; drums, reverb tails, crackle and air use random noise, so two renders differ slightly in level (about 1 dB in the balance table) |
+| Parser, timing, roles, styles, instrument bank (Toneweft) | deterministic | The same file and style always give the same notes, timing and patches |
+| Playback (Toneweft's engine and voices) | deterministic notes, small random noise | Notes and timing are exact; drums, reverb tails, crackle and air use random noise, so two renders differ slightly in level (about 1 dB in the balance table) |
 
 ## The checks: gates and reports
 
@@ -166,6 +166,7 @@ track lead role=lead
 | Check the songs | `npm run check:songs` |
 | Check a generator script | `npm run check:generators` |
 | Check a song's mix | `npm run balance -- <song>` |
+| Change the engine | change and push Toneweft, then bump its commit in `package.json` and `npm install` |
 | Publish | push to `main`. GitHub Pages and Cloudflare Pages both rebuild; a failing test or song check blocks the GitHub deploy |
 
 Every deploy changes the cache version. An open copy checks for a newer build each time it opens or
