@@ -22,10 +22,10 @@ Commands: `npm run dev`, `npm test`, `npm run test:sandbox`, `npm run typecheck`
 ## Rules
 
 - The engine (parser, timing, voices, instrument bank, styles, offline render) is the
-  [Toneweft](https://github.com/Old-GenS/toneweft) package, pinned to a commit in `package.json`
-  and imported from `'toneweft'`. Its source ships in `node_modules/toneweft/src/`. Don't copy
-  engine code back into this repo: change Toneweft (`/home/sz/code/toneweft`), push it, then bump
-  the pinned commit here and run `npm install`. An instrument, patch, style or song-format change
+  [Toneweft](https://github.com/Old-GenS/toneweft) package from npm, at an exact version in
+  `package.json`, and imported from `'toneweft'`. Its source ships in `node_modules/toneweft/src/`.
+  Don't copy engine code back into this repo: change Toneweft (`/home/sz/code/toneweft`), publish a
+  new version, then set that version here with `npm install --save-exact toneweft@<version>`. An instrument, patch, style or song-format change
   is a Toneweft change.
 - This repo holds the app: `src/music/library.ts` (loads the songs), `src/ui/` (page, dial,
   score, meters, CSS), `src/pwa/`, and the songs in `src/songs/`.

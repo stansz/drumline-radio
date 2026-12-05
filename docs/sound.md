@@ -5,7 +5,7 @@ noise buffers, filters, and effects are built from the browser's audio nodes.
 
 The synth is [Toneweft](https://github.com/Old-GenS/toneweft), a package this repo depends on, so
 every file named below lives in Toneweft (its source ships in `node_modules/toneweft/src/`).
-Patches, styles and voices are changed in the Toneweft repo, then this repo bumps its pinned commit.
+Patches, styles and voices are changed in the Toneweft repo and published, then this repo moves to the new version.
 
 ## Scheduling
 
@@ -401,7 +401,7 @@ the name point at it too). So far: `brass` → `fm-brass`, `harp` → `concert-h
 
 ## Adding a patch or a style
 
-All of these except the CSS are Toneweft changes; bump the pinned commit here afterwards.
+All of these except the CSS are Toneweft changes; move this repo to the new Toneweft version afterwards.
 
 - Add a synth patch with `synth({...})` or a drum kit with `drums({...})` to its family in
   `node_modules/toneweft/src/audio/instruments.ts` under a new unique id, with a one-line `//` comment saying what it is

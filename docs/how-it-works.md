@@ -29,7 +29,7 @@ There are no recordings. Each song is a small text score, and the browser's buil
 ### The engine: Toneweft
 
 The parser and the synth are not in this repo. They are [Toneweft](https://github.com/Old-GenS/toneweft),
-which started as this app's engine and is now its own package, pinned to a commit in `package.json`.
+which started as this app's engine and is now its own npm package, at an exact version in `package.json`.
 Everything is imported from `'toneweft'`; its source ships in `node_modules/toneweft/src/`.
 
 - The score side (`src/music/` in Toneweft): `song.ts` parses a `.song` file into a `Song` and
@@ -43,8 +43,8 @@ Everything is imported from `'toneweft'`; its source ships in `node_modules/tone
   builds each note from scratch; `instruments.ts` is the instrument bank; `styles.ts` holds the nine
   styles as recipes that map each **role** to an instrument.
 
-To change the engine, change Toneweft, push it, then bump the commit in this repo's `package.json`
-and run `npm install`.
+To change the engine, change Toneweft and publish a new version to npm, then run
+`npm install --save-exact toneweft@<version>` here.
 
 ### `src/music/library.ts`
 
@@ -166,7 +166,7 @@ track lead role=lead
 | Check the songs | `npm run check:songs` |
 | Check a generator script | `npm run check:generators` |
 | Check a song's mix | `npm run balance -- <song>` |
-| Change the engine | change and push Toneweft, then bump its commit in `package.json` and `npm install` |
+| Change the engine | change Toneweft and publish it, then `npm install --save-exact toneweft@<version>` |
 | Publish | push to `main`. GitHub Pages and Cloudflare Pages both rebuild; a failing test or song check blocks the GitHub deploy |
 
 Every deploy changes the cache version. An open copy checks for a newer build each time it opens or
