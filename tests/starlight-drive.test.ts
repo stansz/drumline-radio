@@ -1,9 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { chordTones, parseChordMap } from '../src/music/chords';
-import { parseSong } from '../src/music/song';
-import type { Note, Song } from '../src/music/song';
-import { buildTimeline, tickToSeconds } from '../src/music/timing';
+import { buildTimeline, chordTones, parseChordMap, parseSong, tickToSeconds } from 'toneweft';
+import type { Note, Song } from 'toneweft';
 
 // The song is hidden, so it is read from its file rather than from the library.
 const text = readFileSync(new URL('../src/songs/starlight-drive.song', import.meta.url), 'utf8');

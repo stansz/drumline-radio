@@ -1,4 +1,4 @@
-import { STYLE_DEFS } from '../audio/styles';
+import { STYLE_DEFS } from 'toneweft';
 import type { StyleFilter } from './view';
 
 /**

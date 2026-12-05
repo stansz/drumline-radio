@@ -1,5 +1,5 @@
-import { STYLES } from '../music/roles';
-import type { StyleId } from '../music/roles';
+import { STYLES } from 'toneweft';
+import type { StyleId } from 'toneweft';
 import { PLAYLIST_MAX } from './playlist';
 import type { PlaylistEntry } from './playlist';
 

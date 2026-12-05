@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LIBRARY } from '../src/music/library';
-import { buildTimeline } from '../src/music/timing';
-import type { Note } from '../src/music/song';
+import { buildTimeline } from 'toneweft';
+import type { Note } from 'toneweft';
 
 const song = LIBRARY.find((entry) => entry.id === 'the-silent-keep')!.song;
 const track = (id: string) => song.tracks.find((part) => part.id === id)!;

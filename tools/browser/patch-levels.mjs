@@ -29,7 +29,7 @@ const server = await createServer({ root, logLevel: 'error', server: { middlewar
 let list;
 try {
   const A = await server.ssrLoadModule('/src/ui/audition.ts');
-  const R = await server.ssrLoadModule('/src/music/roles.ts');
+  const R = await server.ssrLoadModule('/tools/browser/toneweft.ts');
   if (!R.STYLES.includes(style)) throw new Error(`unknown style ${style}`);
   list = A.auditions().map((a) => {
     // The audition song's last lines are its one track: `track audition role=... inst=...` and

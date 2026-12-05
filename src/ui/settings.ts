@@ -1,4 +1,4 @@
-import type { Engine } from '../audio/engine';
+import type { Engine } from 'toneweft';
 import { SEGMENTS } from './meters';
 import { load, required, save } from './dom';
 import {

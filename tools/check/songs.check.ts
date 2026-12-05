@@ -14,12 +14,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { expect, it } from 'vitest';
-import { STYLE_DEFS, resolvePatch, withBankInstruments } from '../../src/audio/styles';
-import { chordTones, parseChordMap } from '../../src/music/chords';
-import type { ChordMap } from '../../src/music/chords';
-import { parsePitch } from '../../src/music/pitch';
-import { parseSong, TICKS_PER_WHOLE } from '../../src/music/song';
-import { barAt, buildTimeline, secondsToTick, tickToSeconds } from '../../src/music/timing';
+import { barAt, buildTimeline, chordTones, parseChordMap, parsePitch, parseSong, resolvePatch, secondsToTick, STYLE_DEFS, TICKS_PER_WHOLE, tickToSeconds, withBankInstruments } from 'toneweft';
+import type { ChordMap } from 'toneweft';
 
 const DIR = process.env.CHECK_DIR ?? 'src/songs';
 // SONG narrows the check to one song. A name or file name is looked up in DIR; a path brings its

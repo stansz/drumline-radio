@@ -5,9 +5,8 @@
 //   SONG=out/draft.song VERBOSE=1 npm run report:song
 import { readFileSync } from 'node:fs';
 import { it } from 'vitest';
-import { parseSong } from '../../src/music/song';
-import type { Song, Track } from '../../src/music/song';
-import { buildTimeline } from '../../src/music/timing';
+import { buildTimeline, parseSong } from 'toneweft';
+import type { Song, Track } from 'toneweft';
 
 const PATH = process.env.SONG ?? 'src/songs/third-rail.song';
 const VERBOSE = Boolean(process.env.VERBOSE);

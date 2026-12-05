@@ -1,6 +1,5 @@
-import { STYLES } from './roles';
-import { CATEGORIES, parseSong } from './song';
-import type { Song } from './song';
+import { CATEGORIES, parseSong, STYLES } from 'toneweft';
+import type { Song } from 'toneweft';
 
 const FILES = import.meta.glob('../songs/*.song', {
   query: '?raw',

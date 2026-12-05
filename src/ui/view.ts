@@ -1,7 +1,5 @@
-import { CATEGORIES } from '../music/song';
-import type { Category, Song } from '../music/song';
-import { STYLES } from '../music/roles';
-import type { StyleId } from '../music/roles';
+import { CATEGORIES, STYLES } from 'toneweft';
+import type { Category, Song, StyleId } from 'toneweft';
 
 /** Formats song seconds as `m:ss`, flooring and clamping negatives to zero. */
 /** Maps the 0–100 volume slider to a gain, squared so the slider feels even to the ear. */

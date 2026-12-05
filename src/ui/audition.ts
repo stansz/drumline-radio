@@ -1,10 +1,8 @@
 // The instrument page's data: every bank instrument with its family, technique, the styles that use
 // it, and a short phrase to audition it. Pure: no DOM, no audio.
 
-import { FAMILIES } from '../audio/instruments';
-import type { Patch } from '../audio/patches';
-import { STYLE_DEFS } from '../audio/styles';
-import { STYLES, type Role, type StyleId } from '../music/roles';
+import { FAMILIES, STYLE_DEFS, STYLES } from 'toneweft';
+import type { Patch, Role, StyleId } from 'toneweft';
 
 export type Family = keyof typeof FAMILIES;
 

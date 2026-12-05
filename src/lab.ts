@@ -1,10 +1,8 @@
 // The instrument page (instruments.html): every bank instrument as a card that plays a short phrase.
 import './ui/style.css';
 import './ui/lab.css';
-import { Engine } from './audio/engine';
-import { STYLE_DEFS } from './audio/styles';
-import { STYLES, type StyleId } from './music/roles';
-import { parseSong } from './music/song';
+import { Engine, parseSong, STYLE_DEFS, STYLES } from 'toneweft';
+import type { StyleId } from 'toneweft';
 import { auditions, auditionSongText, defaultStyle, type Audition, type Family } from './ui/audition';
 import { required } from './ui/dom';
 

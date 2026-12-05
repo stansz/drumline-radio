@@ -4,7 +4,7 @@
 // that rings out, RMS reads low, so split the difference with the peak instead of matching RMS.
 // A patch level-matched by RMS can still be buried if more of its energy sits under 300 Hz than the
 // patch it replaces, so compare the energy split too.
-// Needs the dev server (`npm run dev`), because it imports the audio modules straight from src/.
+// Needs the dev server (`npm run dev`), because it imports the engine through tools/browser/toneweft.ts.
 //   node tools/browser/levels.mjs <bank-id:midi,bank-id:midi,...> [url]
 //   node tools/browser/levels.mjs woodwind:67,oboe:67,round-bass:40,string-bass:40
 import { openEdge } from './cdp.mjs';
@@ -18,9 +18,9 @@ const b = await openEdge();
 await b.goto(url, 3000);
 const base = new URL(url).pathname;
 const out = await b.ev(`(async () => {
-  const V = await import(${JSON.stringify(base + 'src/audio/voices.ts')});
-  const I = await import(${JSON.stringify(base + 'src/audio/instruments.ts')});
-  const C = await import(${JSON.stringify(base + 'src/audio/curves.ts')});
+  const V = await import(${JSON.stringify(base + 'tools/browser/toneweft.ts')});
+  const I = V;
+  const C = V;
   const res = {};
   for (const item of ${JSON.stringify(list.split(','))}) {
     const [id, m = '60'] = item.split(':');

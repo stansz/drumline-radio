@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LIBRARY } from '../src/music/library';
-import { buildTimeline } from '../src/music/timing';
-import type { Note } from '../src/music/song';
+import { buildTimeline } from 'toneweft';
+import type { Note } from 'toneweft';
 
 // Only this song: its header, form, and notes. Nothing here asserts anything about the Synthwave
 // style, the instrument bank, or the arranger, so changes elsewhere never fail it.

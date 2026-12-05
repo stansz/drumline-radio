@@ -103,7 +103,7 @@ built, and why if it is not a script.
 
 Each style maps every role to a patch ([sound.md](sound.md) has the tables). Choose the lead's
 patch on purpose rather than taking the default. Every patch lives once in the instrument bank,
-`src/audio/instruments.ts`, grouped into leads, keys, pads, basses, and kits, and a track can pick
+`node_modules/toneweft/src/audio/instruments.ts`, grouped into leads, keys, pads, basses, and kits, and a track can pick
 one in two ways:
 
 - **`inst=<name>`** picks the current style's instrument of that name. When the song is remixed
@@ -118,7 +118,7 @@ A song whose home style is Studio can use any bank instrument with plain `inst=`
 still change sound with each style. That makes Studio the place for a song that mixes instruments
 from several styles; give each track the role it plays, since remixes fall back to it.
 
-Read the bank before picking: every patch in `src/audio/instruments.ts` has a one-line comment saying
+Read the bank before picking: every patch in `node_modules/toneweft/src/audio/instruments.ts` has a one-line comment saying
 what it is for, and many are in no style's role map, so a song only gets them by asking. Among them:
 choirs (`choir-aah`, `choir-ooh`), a wordless vocal lead (`vox-lead`), `oboe`, `tubular-bells`
 (as `fm-bells`), `pizzicato`, `nylon-guitar`, and `dx-bass`. Orchestral also reaches `oboe`, `tubular-bells`, and

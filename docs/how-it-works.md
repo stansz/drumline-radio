@@ -18,36 +18,38 @@ There are no recordings. Each song is a small text score, and the browser's buil
 | Folder | What's in it |
 |---|---|
 | `src/songs/` | One `.song` file per song. Plain text: header, then tracks of notes |
-| `src/music/` | Reads songs and does the timing math. No sound, no screen, so it's easy to test |
-| `src/audio/` | The synth: engine, instrument recipes, the nine styles |
+| `toneweft` (npm dependency) | The engine: parser, timing, synth voices, instrument bank, the nine styles, offline render |
+| `src/music/` | `library.ts`, which loads the songs |
 | `src/ui/` | Everything on screen: the dial, the score view, meters, buttons, CSS |
 | `src/pwa/` | Offline support: the service worker template and the build step that lists every file to cache |
 | `tests/` | Vitest tests for the parts that don't need a browser |
 | `tools/` | Dev scripts: the song arranger and the songs' own generator scripts (`tools/arranger/`, with their shared plumbing in `lib.mjs`), the song and generator checks, the balance check, browser checks, the icon maker. See [tools/README.md](../tools/README.md) |
 | `docs/` | This file, the song format, and the sound engine |
 
-### `src/music/`: the score side
+### The engine: Toneweft
 
-- `song.ts` parses a `.song` file into a `Song` and rejects mistakes (bars that don't add up,
-  notes out of range, broken ties) with line numbers.
-- `timing.ts` turns bars, tempos, and time signatures into seconds: `buildTimeline` lists every note
-  with its start time and length.
-- `pitch.ts` has note names and frequencies (`A4` = 440 Hz). `roles.ts` has the roles, styles, and
-  drum names.
-- `library.ts` loads every file in `src/songs/` automatically: drop a file in and it's on the dial.
-  Songs are sorted by category, then home style (in the order of `STYLES`), then title.
+The parser and the synth are not in this repo. They are [Toneweft](https://github.com/Old-GenS/toneweft),
+which started as this app's engine and is now its own package, pinned to a commit in `package.json`.
+Everything is imported from `'toneweft'`; its source ships in `node_modules/toneweft/src/`.
 
-### `src/audio/`: the sound side
+- The score side (`src/music/` in Toneweft): `song.ts` parses a `.song` file into a `Song` and
+  rejects mistakes (bars that don't add up, notes out of range, broken ties) with line numbers;
+  `timing.ts` turns bars, tempos, and time signatures into seconds (`buildTimeline` lists every note
+  with its start time and length); `pitch.ts` has note names and frequencies; `roles.ts` has the
+  roles, styles, and drum names.
+- The sound side (`src/audio/` in Toneweft): `engine.ts` is the player. It looks 0.5 s ahead on the
+  audio clock and books the notes due in that window, so timing is exact, and runs the mixer
+  (per-track volume and pan, reverb, delay, then a compressor, a limiter, and volume). `voices.ts`
+  builds each note from scratch; `instruments.ts` is the instrument bank; `styles.ts` holds the nine
+  styles as recipes that map each **role** to an instrument.
 
-- `engine.ts` is the player. It looks 0.5 s ahead on the audio clock and books the notes due
-  in that window, so timing is exact. It also runs the mixer: per-track volume and pan, reverb, delay,
-  then a compressor, a limiter, and volume.
-- `voices.ts` builds each note from scratch (oscillators, filters, envelopes, and noise for drums).
-- `instruments.ts` is the instrument bank: every patch once, by id, in families; `patches.ts`
-  has the patch types and the `synth()`/`drums()` helpers.
-- `styles.ts` holds the nine styles as recipes. Each picks instruments from the bank and maps a
-  **role** to one.
-- `curves.ts` has small sound-shaping helpers (soft clip, bit-crush, velocity to loudness).
+To change the engine, change Toneweft, push it, then bump the commit in this repo's `package.json`
+and run `npm install`.
+
+### `src/music/library.ts`
+
+`library.ts` loads every file in `src/songs/` automatically: drop a file in and it's on the dial.
+Songs are sorted by category, then home style (in the order of `STYLES`), then title.
 
 ### `src/ui/`: the screen
 

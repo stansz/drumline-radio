@@ -1,13 +1,16 @@
 # Sound
 
-Drumline Radio plays every song with a small Web Audio synth. There are no samples and no runtime
-dependencies: oscillators, noise buffers, filters, and effects are built from the browser's audio
-nodes.
+Drumline Radio plays every song with a small Web Audio synth. There are no samples: oscillators,
+noise buffers, filters, and effects are built from the browser's audio nodes.
+
+The synth is [Toneweft](https://github.com/Old-GenS/toneweft), a package this repo depends on, so
+every file named below lives in Toneweft (its source ships in `node_modules/toneweft/src/`).
+Patches, styles and voices are changed in the Toneweft repo, then this repo bumps its pinned commit.
 
 ## Scheduling
 
-The audio clock is the master clock. `src/audio/engine.ts` turns the parsed score into a timeline of
-seconds (`buildTimeline` in `src/music/timing.ts`), then every 25 ms it looks 0.5 s ahead and schedules
+The audio clock is the master clock. `node_modules/toneweft/src/audio/engine.ts` turns the parsed score into a timeline of
+seconds (`buildTimeline` in `node_modules/toneweft/src/music/timing.ts`), then every 25 ms it looks 0.5 s ahead and schedules
 the notes that start in that window on the `AudioContext` clock. The long window rides out the timer
 delays browsers add to windows that aren't focused (Safari on macOS). If a tick still comes late, a
 missed note that is at most 0.3 s late plays at once (too little to hear); notes missed by more,
@@ -29,15 +32,15 @@ pan, and effects cover all of its notes.
 A style is a set of patches plus the settings of the shared effects. A patch is either a synth
 (oscillators, a plucked string, formants, breath, envelope, filter,
 vibrato, FM, drive, and send levels) or a drum kit
-(kick, snare, hats, cymbals, and toms). `src/audio/instruments.ts` is the instrument bank: every
+(kick, snare, hats, cymbals, and toms). `node_modules/toneweft/src/audio/instruments.ts` is the instrument bank: every
 patch, once, under a unique id, grouped into leads, keys, pads, basses, and kits.
-`src/audio/styles.ts` holds the nine styles as recipes: each picks the bank instruments it uses,
+`node_modules/toneweft/src/audio/styles.ts` holds the nine styles as recipes: each picks the bank instruments it uses,
 under its own local names, and sets its role map and effects.
 
 A track picks its patch in this order:
 
 1. `inst=bank:<id>` names a bank instrument: the track uses it in every style, unless that style
-   swaps it for one of its own patches (`bankSwaps` in `src/audio/styles.ts`). Alt rock, Orchestral
+   swaps it for one of its own patches (`bankSwaps` in `node_modules/toneweft/src/audio/styles.ts`). Alt rock, Orchestral
    and Cinematic play the vox lead on their own lead: the fuzz lead, the strings, and the guitar.
 2. `inst=<name>` and the current style has an instrument with that local name: the track uses it.
 3. Otherwise the patch for the track's `role`.
@@ -78,7 +81,7 @@ A synth patch can also set `string` to add a plucked string (Karplus-Strong): a 
 noise, shaped by the pick position, circulates in a delay line one period long and is softened on
 each pass, so it rings and decays like a string. `decay`, `brightness`, and `pick` shape it, `octave`
 and `level` work as for an oscillator, and it goes through the patch's drive, filter, and envelope.
-Each pitch is rendered once (2.5 s, `src/audio/strings.ts`) and reused. Guitar patches set
+Each pitch is rendered once (2.5 s, `node_modules/toneweft/src/audio/strings.ts`) and reused. Guitar patches set
 `octave: -1`, because guitar music is written an octave above where it sounds.
 
 An oscillator that would sound below 30 Hz is not created: that low it is felt as rumble rather than
@@ -270,9 +273,9 @@ their levels.
 
 ## Building a patch
 
-Start from the closest bank patch in `src/audio/instruments.ts` and change one thing at a time. Every
+Start from the closest bank patch in `node_modules/toneweft/src/audio/instruments.ts` and change one thing at a time. Every
 bank patch has a one-line comment saying what it is for, and every `SynthPatch` field is commented in
-`src/audio/patches.ts` with what it does and its unit (seconds, Hz, cents, 0–1, octaves).
+`node_modules/toneweft/src/audio/patches.ts` with what it does and its unit (seconds, Hz, cents, 0–1, octaves).
 
 For a measured audit of the bank's timbres and the proposed changes, see
 [sound-audit.md](sound-audit.md).
@@ -311,7 +314,7 @@ position circulates in a delay line one period long and is softened on each pass
 decays like a string. `decay` sets how long it rings, `brightness` how mellow or metallic it is, and
 `pick` how thin or round the strike sounds; `octave` and `level` work as for an oscillator, and guitar
 patches use `octave: -1` because guitar music is written an octave above where it sounds. Each pitch
-is rendered once by `src/audio/strings.ts` and cached. The string goes through the patch's drive,
+is rendered once by `node_modules/toneweft/src/audio/strings.ts` and cached. The string goes through the patch's drive,
 filter, and envelope, and it can sit under oscillators, as `string-bass` does with a sine. A patch
 with an empty `oscs` list is a pure plucked string.
 
@@ -320,7 +323,7 @@ with an empty `oscs` list is a pure plucked string.
 `formants` is a list of band-pass bands at fixed frequencies that the oscillators and the plucked
 string pass through in parallel (the bands are summed) before drive, filter, and envelope. The fixed
 peaks are what make a vowel, so the vowel stays the same whatever note is played. `VOWELS` in
-`src/audio/patches.ts` holds `ah`, `oh`, `oo`, and `ee` (use as `formants: VOWELS.ah`). A reed or a
+`node_modules/toneweft/src/audio/patches.ts` holds `ah`, `oh`, `oo`, and `ee` (use as `formants: VOWELS.ah`). A reed or a
 body is one or two broad bands (low `q`, as in `oboe`). `choir-ooh` keeps the three `oo` bands and
 adds a broad 1.8 kHz band, so the dark vowel still carries under a mix. Start from a bright source (saws, a
 square, a pulse), since a band-pass only takes away. Narrow bands remove most of the energy, so
@@ -344,7 +347,7 @@ whistle. A flute is a near-sine plus a little breath around 2–3 kHz: `woodwind
 
 ### Drum kits
 
-A kit (`drums({...})` in `src/audio/instruments.ts`) sets each drum's body: the kick's `hz`,
+A kit (`drums({...})` in `node_modules/toneweft/src/audio/instruments.ts`) sets each drum's body: the kick's `hz`,
 `sweep`, and `sweepTime` (a pitch drop from `sweep` × `hz` down to `hz` over `sweepTime`), `decay`,
 and `click` (a short noise burst over the beater), plus an optional `body` — a second, fixed sine
 under the sweep for the shell's thud; the snare's noise `noise` and `filter` band at `hz`, its `toneHz`
@@ -384,24 +387,26 @@ masked them.
 `renderSong` in `engine.ts` renders a song offline with an `OfflineAudioContext` at 44.1 kHz stereo,
 through the same engine, voices, and master chain as live play, plus a 3 s tail for reverb and delay.
 It books notes 2 s ahead in steps while rendering, so a long song never holds every voice at once.
-`src/audio/wav.ts` encodes the result as 16-bit PCM WAV.
+`node_modules/toneweft/src/audio/wav.ts` encodes the result as 16-bit PCM WAV.
 
 ## Removed patches
 
 When a patch is replaced by a better one, the old one leaves the bank and its name keeps working:
-`REPLACED` in `src/audio/styles.ts` points it at the replacement in Studio (and the styles that used
+`REPLACED` in `node_modules/toneweft/src/audio/styles.ts` points it at the replacement in Studio (and the styles that used
 the name point at it too). So far: `brass` → `fm-brass`, `harp` → `concert-harp`, `bells` →
 `glockenspiel`, `tine-keys` → `fm-rhodes`, `upright-bass` → `string-bass`, `indie-lead` →
 `shimmer-guitar`, and `soft-flute` → `woodwind`.
 
 ## Adding a patch or a style
 
+All of these except the CSS are Toneweft changes; bump the pinned commit here afterwards.
+
 - Add a synth patch with `synth({...})` or a drum kit with `drums({...})` to its family in
-  `src/audio/instruments.ts` under a new unique id, with a one-line `//` comment saying what it is
+  `node_modules/toneweft/src/audio/instruments.ts` under a new unique id, with a one-line `//` comment saying what it is
   for. A style uses it by adding `localName: 'bank-id'` to its `instruments` and pointing a role or
   `inst=` at the local name; any song can reach it with `inst=bank:<id>`.
-- Add a style by adding a `StyleRecipe` to `RECIPES` in `src/audio/styles.ts` (pick instruments from
+- Add a style by adding a `StyleRecipe` to `RECIPES` in `node_modules/toneweft/src/audio/styles.ts` (pick instruments from
   the bank), a colour token block for `:root[data-style='<id>']` in `src/ui/style.css`, and the id to
-  `STYLES` in `src/music/roles.ts`. `tests/styles.test.ts` checks that every style covers every role.
-- Voice recipes live in `src/audio/voices.ts`. The scheduling and mix graph live in `src/audio/engine.ts`. Both
+  `STYLES` in `node_modules/toneweft/src/music/roles.ts`. Toneweft's `tests/styles.test.ts` checks that every style covers every role.
+- Voice recipes live in `node_modules/toneweft/src/audio/voices.ts`. The scheduling and mix graph live in `node_modules/toneweft/src/audio/engine.ts`. Both
   stay free of the DOM so the rest of the app can be tested without Web Audio.

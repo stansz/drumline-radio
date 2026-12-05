@@ -1,7 +1,5 @@
-import type { StyleDef } from '../audio/styles';
-import { resolvePatch } from '../audio/styles';
-import { tickToSeconds, notesBetween } from '../music/timing';
-import type { Timeline } from '../music/timing';
+import { notesBetween, resolvePatch, tickToSeconds } from 'toneweft';
+import type { StyleDef, Timeline } from 'toneweft';
 import { laneLabels, laneLayout, noteHeight, noteY } from './view';
 
 export interface Score {

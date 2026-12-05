@@ -1,5 +1,5 @@
-import { STYLES } from '../music/roles';
-import type { StyleId } from '../music/roles';
+import { STYLES } from 'toneweft';
+import type { StyleId } from 'toneweft';
 
 /** One entry in the playlist: a library song id and the style to play it in. */
 export interface PlaylistEntry {

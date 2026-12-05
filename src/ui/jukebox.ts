@@ -1,9 +1,6 @@
 import { LIBRARY } from '../music/library';
-import { STYLES } from '../music/roles';
-import type { StyleId } from '../music/roles';
-import type { Category } from '../music/song';
-import { STYLE_DEFS } from '../audio/styles';
-import { buildTimeline } from '../music/timing';
+import { buildTimeline, STYLE_DEFS, STYLES } from 'toneweft';
+import type { Category, StyleId } from 'toneweft';
 import { formatTime, shownComposer } from './view';
 import { load, required, save } from './dom';
 

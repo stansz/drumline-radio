@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { INSTRUMENTS } from '../src/audio/instruments';
-import { STYLES } from '../src/music/roles';
-import { parseSong } from '../src/music/song';
+import { INSTRUMENTS, parseSong, STYLES } from 'toneweft';
 import { auditions, auditionSongText, defaultStyle } from '../src/ui/audition';
 
 describe('the instrument page', () => {

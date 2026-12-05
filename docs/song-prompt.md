@@ -44,7 +44,7 @@ Brief:
   chords and pads must be audible, not buried 10 dB under the lead.
 - Use the <Style> style's roles and instruments; reach for other bank instruments only with
   inst= when a part really needs it. The whole bank, including instruments in no style (choirs,
-  a vocal lead, oboe, pizzicato, and more), is in src/audio/instruments.ts with a comment on each.
+  a vocal lead, oboe, pizzicato, and more), is in node_modules/toneweft/src/audio/instruments.ts with a comment on each.
 
 Rules:
 - Original melody only, nothing copyrighted.
@@ -129,7 +129,7 @@ Style notes (Cinematic):
   else, and take at least one other main part from outside that set, with inst= or inst=bank:
   (for example fm-brass, choir-aah, synth-pad, music-box, nylon-guitar, fm-bells, pizzicato,
   dark-pad, or an analog synth ostinato). Not vox-lead: Cinematic plays it as the overdriven
-  lead guitar (its bankSwaps in src/audio/styles.ts). The choirs swell slowly, so they suit long
+  lead guitar (its bankSwaps in node_modules/toneweft/src/audio/styles.ts). The choirs swell slowly, so they suit long
   notes better than a moving line. Use the kit as part of the drama (hits, rolls, silence), not
   as a steady beat throughout.
 - Tempo and mood: not another slow minor ballad. Pick a cue type with its own pulse: a chase,

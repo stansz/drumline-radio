@@ -94,7 +94,7 @@ try {
   const base = new URL(url).pathname;
   const styles = style === 'all'
     ? await attempt('listing the styles', () =>
-      page.ev(`import(${JSON.stringify(base + 'src/music/roles.ts')}).then((m) => [...m.STYLES])`))
+      page.ev(`import(${JSON.stringify(base + 'tools/browser/toneweft.ts')}).then((m) => [...m.STYLES])`))
     : [style];
   for (const [n, one] of styles.entries()) {
     if (n > 0) console.log('\n' + '-'.repeat(60) + '\n');
@@ -108,9 +108,7 @@ try {
 function render(base, style) {
   return `(async () => {
     try {
-      const { parseSong } = await import(${JSON.stringify(base + 'src/music/song.ts')});
-      const { tickToSeconds, buildTimeline } = await import(${JSON.stringify(base + 'src/music/timing.ts')});
-      const { Engine } = await import(${JSON.stringify(base + 'src/audio/engine.ts')});
+      const { parseSong, tickToSeconds, buildTimeline, Engine } = await import(${JSON.stringify(base + 'tools/browser/toneweft.ts')});
       const parsed = parseSong(${JSON.stringify(text)});
       if (!parsed.ok) return { error: parsed.errors.slice(0, 5).join('\\n') };
       const song = parsed.song;

@@ -1,7 +1,7 @@
 // Timbre check: renders one note per patch offline and prints how many harmonics sit within 30 dB
 // of the loudest, the spectral centroid, and the first 12 harmonics in dB. One or two harmonics and
 // a low centroid is a near-sine: in a lead's register that reads as a flute.
-// Needs the dev server (`npm run dev`), because it imports the audio modules straight from src/.
+// Needs the dev server (`npm run dev`), because it imports the engine through tools/browser/toneweft.ts.
 //   node tools/browser/timbre.mjs <style> <patch,patch,...> [midi note, default 67 = G4] [url]
 //   node tools/browser/timbre.mjs lofi soft-flute,radio-lead,dusty-sample
 import { openEdge } from './cdp.mjs';
@@ -15,8 +15,8 @@ const b = await openEdge();
 await b.goto(url, 3000);
 const base = new URL(url).pathname;
 const out = await b.ev(`(async () => {
-  const V = await import(${JSON.stringify(base + 'src/audio/voices.ts')});
-  const S = await import(${JSON.stringify(base + 'src/audio/styles.ts')});
+  const V = await import(${JSON.stringify(base + 'tools/browser/toneweft.ts')});
+  const S = V;
   const patches = S.STYLE_DEFS[${JSON.stringify(style)}].patches;
   const midi = ${Number(note)};
   const f0 = 440 * 2 ** ((midi - 69) / 12);

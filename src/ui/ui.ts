@@ -1,12 +1,9 @@
 import { createDial } from './dial';
-import { Engine } from '../audio/engine';
+import { Engine, notesBetween, STYLE_DEFS, STYLES } from 'toneweft';
+import type { StyleId } from 'toneweft';
 import { LIBRARY, LIBRARY_ERRORS } from '../music/library';
 import { createMeters } from './meters';
-import { STYLES } from '../music/roles';
-import type { StyleId } from '../music/roles';
 import { createScore } from './score';
-import { STYLE_DEFS } from '../audio/styles';
-import { notesBetween } from '../music/timing';
 import { createSaver } from './saver';
 import { createWakeLock } from './wake';
 import {

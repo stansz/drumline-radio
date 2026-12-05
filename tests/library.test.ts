@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { HIDDEN_IDS, LIBRARY, LIBRARY_ERRORS } from '../src/music/library';
-import { STYLES } from '../src/music/roles';
-import { CATEGORIES } from '../src/music/song';
+import { CATEGORIES, STYLES } from 'toneweft';
 
 describe('library', () => {
   it('parses every song', () => {

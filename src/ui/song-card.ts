@@ -1,9 +1,6 @@
-import { STYLE_DEFS } from '../audio/styles';
-import { renderSong } from '../audio/engine';
-import { encodeWav } from '../audio/wav';
-import { buildTimeline } from '../music/timing';
+import { buildTimeline, encodeWav, renderSong, STYLE_DEFS } from 'toneweft';
+import type { StyleId } from 'toneweft';
 import type { LibraryEntry } from '../music/library';
-import type { StyleId } from '../music/roles';
 import { categoryLabel, shownComposer, songFacts } from './view';
 import { formatShareTime, songHash } from './share';
 import { linkUrl, sendLink } from './links';

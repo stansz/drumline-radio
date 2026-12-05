@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fixture from './fixtures/features.song?raw';
-import { parseSong } from '../src/music/song';
-import type { Category, Song } from '../src/music/song';
-import type { StyleId } from '../src/music/roles';
+import { parseSong } from 'toneweft';
+import type { Category, Song, StyleId } from 'toneweft';
 import {
   flashStep,
   FLASH_FADE,

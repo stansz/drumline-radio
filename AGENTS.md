@@ -1,7 +1,8 @@
 # AGENTS.md
 
 Drumline Radio is a browser jukebox that plays full songs written as text scores. It uses
-TypeScript, Vite, and Web Audio, with no framework or runtime dependencies. Its sibling project is
+TypeScript, Vite, and Web Audio, with no framework. Its one runtime dependency is its engine,
+[Toneweft](https://github.com/Old-GenS/toneweft). Its sibling project is
 Drumline Studio (`stansz/drumline-studio`).
 
 Commands: `npm run dev`, `npm test`, `npm run test:sandbox`, `npm run typecheck`,
@@ -20,20 +21,20 @@ Commands: `npm run dev`, `npm test`, `npm run test:sandbox`, `npm run typecheck`
 
 ## Rules
 
-- Code is grouped by layer: `src/music/` (song format, timing, pitch, library), `src/audio/`
-  (engine, voices, the instrument bank, styles, curves, plucked strings), and `src/ui/` (page, dial, score, meters, CSS). Songs live in
-  `src/songs/`. [docs/how-it-works.md](docs/how-it-works.md) is the short overview.
-- Keep everything in `src/music/`, plus `src/audio/styles.ts`, `src/audio/instruments.ts`,
-  `src/audio/patches.ts`, `src/audio/curves.ts`, `src/audio/strings.ts`, `src/audio/wav.ts`, `src/ui/view.ts`, and `src/ui/audition.ts`, free
-  of the DOM and audio, so Vitest can test them.
-- Instruments live once in the bank (`src/audio/instruments.ts`) under unique ids; styles in
-  `src/audio/styles.ts` pick from it by local name. Add an instrument to the bank, not to a style.
+- The engine (parser, timing, voices, instrument bank, styles, offline render) is the
+  [Toneweft](https://github.com/Old-GenS/toneweft) package, pinned to a commit in `package.json`
+  and imported from `'toneweft'`. Its source ships in `node_modules/toneweft/src/`. Don't copy
+  engine code back into this repo: change Toneweft (`/home/sz/code/toneweft`), push it, then bump
+  the pinned commit here and run `npm install`. An instrument, patch, style or song-format change
+  is a Toneweft change.
+- This repo holds the app: `src/music/library.ts` (loads the songs), `src/ui/` (page, dial,
+  score, meters, CSS), `src/pwa/`, and the songs in `src/songs/`.
+  [docs/how-it-works.md](docs/how-it-works.md) is the short overview.
+- Keep `src/music/`, `src/ui/view.ts`, and `src/ui/audition.ts` free of the DOM and audio, so
+  Vitest can test them.
 - `tsconfig.json` type-checks `src/` with browser types only; `tsconfig.node.json` adds Node
   types for `tests/` and `vite.config.ts`. Don't add Node types to `src/`. `npm run typecheck`
   runs both.
-- `src/audio/engine.ts` and `src/audio/voices.ts` don't touch the DOM.
-- Every voice connects to its track's channel in `engine.ts`, never straight to the master chain,
-  so track volume, pan, and sends cover everything.
 - Every song in `src/songs/` must parse with no errors; `tests/library.test.ts` checks this.
 - Dev scripts live in `tools/` (see `tools/README.md`): the arranger that builds the arranged
   songs, `npm run check:songs`, `npm run balance -- <song>` (the per-section balance check), and

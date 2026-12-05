@@ -1,5 +1,5 @@
 import type { LibraryEntry } from '../music/library';
-import { STYLE_DEFS } from '../audio/styles';
+import { STYLE_DEFS } from 'toneweft';
 import { categoryLabel, nearestStation, stationLabel, stepStation } from './view';
 
 export interface Dial {

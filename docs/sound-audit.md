@@ -3,7 +3,7 @@
 A measured look at the sounds in the bank: what is already healthy, what measures muddy or dark,
 and which changes are most likely to improve them. This is an audit and a proposal, not a
 description of current behaviour; nothing here has been built unless it says so. The bank itself is
-in [instruments.ts](../src/audio/instruments.ts), and the patch format is explained in
+in [instruments.ts](https://github.com/Old-GenS/toneweft/blob/main/src/audio/instruments.ts), and the patch format is explained in
 [sound.md](sound.md).
 
 Measured on 2026-11-10 with `tools/browser/timbre.mjs` and `tools/browser/levels.mjs`. `timbre.mjs`

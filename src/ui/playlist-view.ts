@@ -1,8 +1,6 @@
 import { LIBRARY } from '../music/library';
-import { STYLES } from '../music/roles';
-import type { StyleId } from '../music/roles';
-import { STYLE_DEFS } from '../audio/styles';
-import { buildTimeline } from '../music/timing';
+import { buildTimeline, STYLE_DEFS, STYLES } from 'toneweft';
+import type { StyleId } from 'toneweft';
 import { categoryLabel, CATEGORY_FILTERS, formatTime, shownComposer, stationsIn, stylesIn } from './view';
 import type { CategoryFilter, StyleFilter } from './view';
 import {
