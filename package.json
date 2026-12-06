@@ -29,6 +29,6 @@
     "vitest": "5.0.5"
   },
   "dependencies": {
-    "toneweft": "0.1.0"
+    "toneweft": "0.1.1"
   }
 }
